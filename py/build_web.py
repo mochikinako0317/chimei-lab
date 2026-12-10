@@ -39,7 +39,7 @@ for (ch, b), lst in cand.items():
         if len(ex) >= 5:
             break
     K[ch].setdefault("e", {})[b] = ex
-japan = json.loads((pathlib.Path.home() / "projects/kigo-lab/web/data.json").read_text())["japan"]
+japan = json.loads((ROOT.parent / "kigo-lab/web/data.json").read_text())["japan"]
 order = list(K)
 out = dict(K=K, order=order, japan=japan, towns=int(len(a)))
 (ROOT / "web/data.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))

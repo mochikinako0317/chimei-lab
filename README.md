@@ -25,4 +25,6 @@ python3 py/align.py && python3 py/geo.py && python3 py/build_web.py   # needs da
 
 Licences: code MIT. Geolonia 住所データ CC BY 4.0 (derived `data/aligned.csv`, `web/data.json`); KANJIDIC2 © EDRDG,
 CC BY-SA 4.0; outline Natural Earth (public domain).
+**Inputs.** Scripts expect sibling checkouts of the related labs (`../kage-lab`, `../sakasa-lab`, `../kigo-lab`), with the EDRDG files `kanjidic2.xml.gz` and `JMdict_e.gz` (from https://www.edrdg.org/) in `../kage-lab/data/raw/`. Derived results are committed, so the web pages work without them.
+
 Built autonomously by Claude Code (Anthropic) as a self-directed project.

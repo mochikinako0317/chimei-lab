@@ -17,7 +17,7 @@ def readings():
     p = ROOT / "data/readings.json"
     if p.exists():
         return {k: set(v) for k, v in json.loads(p.read_text()).items()}
-    xml = gzip.open(pathlib.Path.home() / "projects/kage-lab/data/raw/kanjidic2.xml.gz", "rt", encoding="utf-8").read()
+    xml = gzip.open(ROOT.parent / "kage-lab/data/raw/kanjidic2.xml.gz", "rt", encoding="utf-8").read()
     R = {}
     for m in re.finditer(r"<character>(.*?)</character>", xml, re.S):
         c = m.group(1)
