@@ -16,11 +16,15 @@ mean under 200 random permutations of prefecture labels; kanji at least 3 SD abo
 館/舘 (タテ in the north-east), 迫 (サコ in western Japan and Kyushu vs ハサマ in Tohoku), 原 (ハラ/ワラ/ハル),
 反 (ソリ in Tohoku), 内 (ウチ/ナイ, ナイ mostly Hokkaido).
 
+**Robustness.** Leave-one-word-out: for each mapped kanji, the towns containing its most frequent two-character word
+are removed and the test repeated, twice. 33 of 60 stay ≥ 3 SD (谷, 館/舘, 迫, 町, 原, 内, 名, 波 even without 難波 and
+阿波); patterns carried by single words drop out (色: 一色・八色; 反: 反田・八反). `py/robust.py`, `results/robust.csv`.
+
 Caveats: address coverage is denser in cities; a reading can be carried by one regional compound (波 = ワ mostly from
 阿波), so the page lists example names for every reading; 甲乙丙丁 (lot labels) are excluded.
 
 ```
-python3 py/align.py && python3 py/geo.py && python3 py/build_web.py   # needs data/raw/latest.csv (Geolonia)
+python3 py/align.py && python3 py/geo.py && python3 py/robust.py && python3 py/build_web.py   # needs data/raw/latest.csv (Geolonia)
 ```
 
 Licences: code MIT. Geolonia 住所データ CC BY 4.0 (derived `data/aligned.csv`, `web/data.json`); KANJIDIC2 © EDRDG,

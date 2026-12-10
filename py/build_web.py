@@ -39,6 +39,10 @@ for (ch, b), lst in cand.items():
         if len(ex) >= 5:
             break
     K[ch].setdefault("e", {})[b] = ex
+rb = pd.read_csv(ROOT / "results/robust.csv").set_index("k")
+for k in K:
+    if k in rb.index:
+        K[k]["rb"] = bool(rb.loc[k, "robust"]); K[k]["dw"] = rb.loc[k, "dropped"]
 japan = json.loads((ROOT.parent / "kigo-lab/web/data.json").read_text())["japan"]
 order = list(K)
 out = dict(K=K, order=order, japan=japan, towns=int(len(a)))
